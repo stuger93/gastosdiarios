@@ -10,11 +10,11 @@ Reglas de trabajo:
 
 ## Bloque A — Cimiento
 
-- [ ] **T01. Proyecto Vite + Vitest.**
+- [x] **T01. Proyecto Vite + Vitest.**
   Crear `package.json`, `vite.config.js`, `.gitignore` (incluye `node_modules`, `dist`), `index.html` mínimo, `src/main.js` vacío y una prueba de humo en `src/logica/`. Dependencias: `vite`, `vitest`, `idb` y `fake-indexeddb` (desarrollo). Scripts: `dev`, `test`, `build`.
   *Prueba:* `npm test` pasa; `npm run build` genera `dist/`; `npm run dev` abre una página en blanco.
 
-- [ ] **T02. `netlify.toml` con cabeceras y CSP.**
+- [x] **T02. `netlify.toml` con cabeceras y CSP.**
   Build `npm run build`, publicar `dist`, y las cabeceras de seguridad del plan.
   *Prueba:* revisar el archivo contra la lista de `tech.md` (CSP sin `unsafe-inline` ni `unsafe-eval`, nosniff, Referrer-Policy, X-Frame-Options, Permissions-Policy); `npm run build` pasa; que `dist/index.html` no tenga scripts ni estilos en línea.
 
