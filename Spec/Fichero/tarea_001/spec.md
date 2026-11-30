@@ -52,7 +52,7 @@ Movimiento (según `tech.md`):
 ## Reglas de validación (todas se comprueban antes de guardar, también al editar)
 - **Monto:** obligatorio; solo dígitos (entero); mayor que cero; no más de 100.000.000.000. Se rechazan: vacío, `0`, negativos, decimales (`.` o `,`), letras, espacios solos y signos. El mensaje para puntos, comas u otros caracteres explica que el monto se escribe sin puntos ni comas.
 - **Tipo:** solo `ingreso` o `gasto`.
-- **Fecha:** obligatoria; formato `AAAA-MM-DD`; debe ser una fecha real del calendario (no `2026-02-30`).
+- **Fecha:** obligatoria; formato `AAAA-MM-DD`; debe ser una fecha real del calendario (no `2026-02-30`) y con año entre 1900 y 2100.
 - **Categoría:** obligatoria; debe existir en la lista fija y corresponder al tipo elegido.
 - **Nota:** opcional; se recorta (espacios al inicio/fin); máximo 200 caracteres.
 - Todo texto del usuario se muestra como texto plano, nunca como HTML.

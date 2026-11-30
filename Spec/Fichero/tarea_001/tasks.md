@@ -20,21 +20,21 @@ Reglas de trabajo:
 
 ## Bloque B — Lógica pura (`src/logica/`, con pruebas)
 
-- [ ] **T03. Monto: `validarMonto` y `formatearCOP`.**
+- [x] **T03. Monto: `validarMonto` y `formatearCOP`.**
   *Prueba (Vitest):* válidos (`"1"`, `"15000"`); inválidos (`""`, `"   "`, `"0"`, `"-5"`, `"1.5"`, `"1,5"`, `"15.000"`, `"abc"`, `"1e3"`, `"+5"`, `"00"` según regla definida en la prueba, monto mayor al máximo); `formatearCOP(15000)` muestra el valor con separador de miles `es-CO` y sin decimales.
 
-- [ ] **T04. Fechas: `hoyLocal` y `validarFecha`.**
+- [x] **T04. Fechas: `hoyLocal` y `validarFecha`.**
   *Prueba (Vitest):* con una fecha inyectada a las 23:30 hora local devuelve el mismo día (no el siguiente); válidas (`2026-02-28`, `2028-02-29`); inválidas (`""`, `2026-02-30`, `2026-13-01`, `2026-00-10`, `26-1-1`, `2026/01/01`, `2027-02-29`).
 
-- [ ] **T05. Categorías: lista fija y validación por tipo.**
+- [x] **T05. Categorías: lista fija y validación por tipo.**
   Con la lista aprobada (decisión 1 del spec).
   *Prueba (Vitest):* una categoría de gasto es válida para gasto y no para ingreso (y al revés); una categoría inexistente o vacía se rechaza; el listado por tipo devuelve lo esperado.
 
-- [ ] **T06. `validarMovimiento` (todo junto).**
+- [x] **T06. `validarMovimiento` (todo junto).**
   Valida tipo, monto, fecha, categoría y nota; recorta la nota; fija `cuentaId: "Efectivo"`; devuelve errores por campo.
   *Prueba (Vitest):* un movimiento correcto da `ok`; cada campo inválido da su error y ningún movimiento; tipo `transferencia` rechazado; nota de 200 caracteres pasa y de 201 se rechaza; con varios errores a la vez se informan todos; la entrada original no se modifica.
 
-- [ ] **T07. Orden: `ordenarRecientes`.**
+- [x] **T07. Orden: `ordenarRecientes`.**
   *Prueba (Vitest):* fechas distintas salen de la más nueva a la más vieja; misma fecha → mayor `id` primero; lista vacía devuelve lista vacía; no modifica el arreglo original.
 
 ## Bloque C — Datos (`src/datos/`)
