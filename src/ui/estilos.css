@@ -1,0 +1,218 @@
+/* Estilos de la pantalla única. Pensados para el pulgar en un celular:
+   una columna, letra de 16 px o más y botones de 44 px o más.
+   Sin estilos en línea: la CSP no los permite. */
+
+:root {
+  --fondo: #f5f6f8;
+  --tarjeta: #ffffff;
+  --texto: #1b1f24;
+  --suave: #5b6470;
+  --borde: #c5ccd6;
+  --acento: #1f5fbf;
+  --acento-texto: #ffffff;
+  --gasto: #b3261e;
+  --ingreso: #1e7a46;
+  --error: #b3261e;
+  --exito: #1e7a46;
+  --alto-tactil: 44px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.pantalla {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+h1 {
+  margin: 8px 0 16px;
+  font-size: 1.5rem;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+}
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Formulario ---------- */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.campo > label,
+.campo > legend {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0;
+}
+
+.campo input[type='text'],
+.campo input[type='date'],
+.campo select {
+  width: 100%;
+  min-height: var(--alto-tactil);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--texto);
+  background: #ffffff;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.campo input[aria-invalid='true'],
+.campo select[aria-invalid='true'] {
+  border-color: var(--error);
+  border-width: 2px;
+}
+
+/* Tipo: dos botones grandes (radios escondidos pero accesibles). */
+.tipo-opciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.opcion-tipo {
+  position: relative;
+}
+
+.opcion-tipo input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.opcion-tipo span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alto-tactil);
+  padding: 8px 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.opcion-tipo input:checked + span {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--acento-texto);
+}
+
+.opcion-tipo input:focus-visible + span {
+  outline: 3px solid #8ab4f8;
+  outline-offset: 2px;
+}
+
+/* Mensajes */
+.error {
+  margin: 0;
+  color: var(--error);
+  font-size: 1rem;
+}
+
+.error:empty {
+  display: none;
+}
+
+.aviso {
+  margin: 0 0 16px;
+  padding: 12px;
+  border: 1px solid var(--error);
+  border-radius: 8px;
+  color: var(--error);
+  background: #fdecea;
+}
+
+.aviso:empty {
+  display: none;
+}
+
+.exito {
+  margin: 0;
+  color: var(--exito);
+  font-weight: 600;
+}
+
+.exito:empty {
+  display: none;
+}
+
+/* Botón principal */
+.boton {
+  min-height: var(--alto-tactil);
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--acento-texto);
+  background: var(--acento);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.boton:focus-visible {
+  outline: 3px solid #8ab4f8;
+  outline-offset: 2px;
+}
+
+/* ---------- Lista (relleno hasta T13) ---------- */
+
+.vacio {
+  margin: 0;
+  color: var(--suave);
+}
