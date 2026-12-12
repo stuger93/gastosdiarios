@@ -210,9 +210,66 @@ h2 {
   outline-offset: 2px;
 }
 
-/* ---------- Lista (relleno hasta T13) ---------- */
+/* ---------- Lista ---------- */
 
 .vacio {
   margin: 0;
   color: var(--suave);
+}
+
+.vacio[hidden] {
+  display: none;
+}
+
+.filas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: var(--alto-tactil);
+  padding: 10px 0;
+  border-top: 1px solid var(--borde);
+}
+
+.fila:first-child {
+  border-top: 0;
+}
+
+.fila-datos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fila-categoria {
+  font-weight: 600;
+}
+
+.fila-fecha {
+  color: var(--suave);
+}
+
+.fila-nota {
+  color: var(--suave);
+  overflow-wrap: anywhere;
+}
+
+.fila-monto {
+  flex-shrink: 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+.fila-gasto .fila-monto {
+  color: var(--gasto);
+}
+
+.fila-ingreso .fila-monto {
+  color: var(--ingreso);
 }

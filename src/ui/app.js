@@ -1,8 +1,10 @@
-// Arma la pantalla única: título, formulario y (por ahora) un espacio para la lista.
-// Es el "esqueleto de la mesa de trabajo": coloca cada pieza en su lugar.
+// Arma la pantalla única: título, formulario y lista.
+// Es el "esqueleto de la mesa de trabajo": coloca cada pieza y las conecta
+// (al guardar en el formulario, la lista se actualiza).
 
 import { abrirBase } from '../datos/db.js';
 import { crearFormulario } from './formulario.js';
+import { crearLista } from './lista.js';
 
 function elemento(etiqueta, atributos = {}, texto) {
   const nodo = document.createElement(etiqueta);
@@ -18,15 +20,19 @@ export function montarApp(raiz) {
 
   const avisoBase = elemento('p', { class: 'aviso', role: 'alert' });
 
+  const lista = crearLista();
+
   const tarjetaFormulario = elemento('section', { class: 'tarjeta' });
-  tarjetaFormulario.append(elemento('h2', {}, 'Nuevo movimiento'), crearFormulario());
+  tarjetaFormulario.append(
+    elemento('h2', {}, 'Nuevo movimiento'),
+    crearFormulario({ alGuardar: () => lista.refrescar() }),
+  );
 
-  // Relleno hasta la tarea de la lista (T13).
-  const tarjetaLista = elemento('section', { class: 'tarjeta' });
-  tarjetaLista.append(elemento('h2', {}, 'Movimientos'), elemento('p', { class: 'vacio' }, 'Aún no hay movimientos.'));
-
-  pantalla.append(elemento('h1', {}, 'Gastos de casa'), avisoBase, tarjetaFormulario, tarjetaLista);
+  pantalla.append(elemento('h1', {}, 'Gastos de casa'), avisoBase, tarjetaFormulario, lista.elemento);
   raiz.replaceChildren(pantalla);
+
+  // Al arrancar se muestran los movimientos ya guardados.
+  lista.refrescar();
 
   // Si la base no abre (p. ej. navegación privada restrictiva), se avisa claro.
   abrirBase().catch(() => {

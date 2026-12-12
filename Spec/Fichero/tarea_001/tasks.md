@@ -49,15 +49,15 @@ Reglas de trabajo:
 
 ## Bloque D — Interfaz (`src/ui/`)
 
-- [ ] **T10. Esqueleto de pantalla y estilos móviles.**
+- [x] **T10. Esqueleto de pantalla y estilos móviles.**
   Estructura de una sola pantalla: título, formulario (aún sin lógica) y lista (vacía), con `estilos.css` en archivo aparte. Meta viewport, letra de al menos 16 px, botones de 44 px o más.
   *Prueba:* `npm run dev` y revisar en el navegador con vista móvil: se ve bien en ancho de iPhone, sin zoom ni desbordes; `npm run build` pasa.
 
-- [ ] **T11. Formulario: campos, categorías por tipo y fecha de hoy.**
+- [x] **T11. Formulario: campos, categorías por tipo y fecha de hoy.**
   Tipo (Gasto/Ingreso), monto con `inputmode="numeric"`, fecha con valor `hoyLocal()`, categoría que cambia con el tipo, nota opcional. Aún sin guardar.
   *Prueba:* manual: al cambiar el tipo cambian las categorías; la fecha trae hoy; el teclado del monto es numérico (en móvil real o emulado). CA-01, CA-11, CA-12.
 
-- [ ] **T12. Guardar un movimiento nuevo.**
+- [x] **T12. Guardar un movimiento nuevo.**
   Conecta el formulario con `validarMovimiento` y `crear`; muestra errores junto a cada campo (con `textContent`); botón deshabilitado mientras guarda; limpia el formulario al terminar; avisa si la base no abre.
   *Prueba:* manual: guardar uno válido no da error; intentar vacío, `0`, `-5`, `1.5` y `1,5` muestra mensaje y no guarda; con `1.5`, `1,5` y `15.000` el mensaje dice que el monto se escribe sin puntos ni comas. CA-02 a CA-05.
 
