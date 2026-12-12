@@ -1,12 +1,14 @@
-// Formulario para registrar un movimiento. Es el "mostrador de la libreta":
-// recoge lo que escribe la persona, pide a la cabina de control (logica) que lo
-// revise y, si todo está bien, se lo entrega al archivista (datos) para guardarlo.
+// Formulario para registrar o corregir un movimiento. Es el "mostrador de la
+// libreta": recoge lo que escribe la persona, pide a la cabina de control
+// (logica) que lo revise y, si todo está bien, se lo entrega al archivista
+// (datos) para guardarlo. El mismo mostrador sirve para apuntar una ficha nueva
+// o para corregir una vieja (modo edición).
 // Todo el texto se pinta con textContent: nunca innerHTML.
 
 import { hoyLocal } from '../logica/fechas.js';
 import { categoriasPorTipo } from '../logica/categorias.js';
 import { validarMovimiento } from '../logica/movimiento.js';
-import { crear, ErrorValidacion } from '../datos/movimientos.js';
+import { crear, actualizar, ErrorValidacion } from '../datos/movimientos.js';
 
 const CAMPOS = ['tipo', 'monto', 'fecha', 'categoriaId', 'nota'];
 
@@ -20,8 +22,12 @@ function elemento(etiqueta, atributos = {}, texto) {
 }
 
 /**
- * Construye el formulario y lo devuelve (un <form>).
- * `alGuardar` se llama, sin argumentos, cada vez que un movimiento se guarda.
+ * Construye la tarjeta del formulario. Devuelve:
+ *  - elemento: la tarjeta lista para colgar en la pantalla;
+ *  - editar(movimiento): pasa al modo edición con los datos de ese movimiento;
+ *  - cancelar(): sale del modo edición y deja el formulario como nuevo;
+ *  - idEnEdicion(): id del movimiento en edición, o null.
+ * `alGuardar` se llama, sin argumentos, cada vez que se guarda (nuevo o editado).
  */
 export function crearFormulario({ alGuardar } = {}) {
   const formulario = elemento('form', { class: 'formulario', novalidate: '' });
@@ -106,8 +112,25 @@ export function crearFormulario({ alGuardar } = {}) {
   const aviso = elemento('p', { class: 'aviso', role: 'alert' });
   const exito = elemento('p', { class: 'exito', role: 'status' });
   const boton = elemento('button', { type: 'submit', class: 'boton' }, 'Guardar');
+  const botonCancelar = elemento('button', { type: 'button', class: 'boton boton-secundario', hidden: '' }, 'Cancelar');
+  const acciones = elemento('div', { class: 'acciones' });
+  acciones.append(boton, botonCancelar);
 
-  formulario.append(grupoTipo, campoMonto, campoFecha, campoCategoria, campoNota, aviso, exito, boton);
+  formulario.append(grupoTipo, campoMonto, campoFecha, campoCategoria, campoNota, aviso, exito, acciones);
+
+  const titulo = elemento('h2', {}, 'Nuevo movimiento');
+  const tarjeta = elemento('section', { class: 'tarjeta' });
+  tarjeta.append(titulo, formulario);
+
+  // id del movimiento que se está corrigiendo; null = movimiento nuevo.
+  let editandoId = null;
+
+  function ponerModo(id) {
+    editandoId = id;
+    titulo.textContent = id === null ? 'Nuevo movimiento' : 'Editar movimiento';
+    boton.textContent = id === null ? 'Guardar' : 'Guardar cambios';
+    botonCancelar.hidden = id === null;
+  }
 
   const controles = { tipo: radios.gasto, monto, fecha, categoriaId: categoria, nota };
   const mensajes = {};
@@ -150,12 +173,35 @@ export function crearFormulario({ alGuardar } = {}) {
   }
 
   function reiniciar() {
+    ponerModo(null);
     radios.gasto.checked = true;
     monto.value = '';
     fecha.value = hoyLocal();
     nota.value = '';
     llenarCategorias();
   }
+
+  function editar(movimiento) {
+    limpiarErrores();
+    exito.textContent = '';
+    ponerModo(movimiento.id);
+    radios[movimiento.tipo === 'ingreso' ? 'ingreso' : 'gasto'].checked = true;
+    llenarCategorias();
+    categoria.value = movimiento.categoriaId;
+    monto.value = String(movimiento.monto);
+    fecha.value = movimiento.fecha;
+    nota.value = movimiento.nota || '';
+    tarjeta.scrollIntoView({ block: 'start' });
+    monto.focus();
+  }
+
+  function cancelar() {
+    limpiarErrores();
+    exito.textContent = '';
+    reiniciar();
+  }
+
+  botonCancelar.addEventListener('click', cancelar);
 
   radios.gasto.addEventListener('change', llenarCategorias);
   radios.ingreso.addEventListener('change', llenarCategorias);
@@ -186,12 +232,17 @@ export function crearFormulario({ alGuardar } = {}) {
       return;
     }
 
+    const id = editandoId;
     guardando = true;
     boton.disabled = true;
     try {
-      await crear(entrada);
+      if (id === null) {
+        await crear(entrada);
+      } else {
+        await actualizar(id, entrada);
+      }
       reiniciar();
-      exito.textContent = 'Guardado.';
+      exito.textContent = id === null ? 'Guardado.' : 'Cambios guardados.';
       if (alGuardar) alGuardar();
     } catch (error) {
       if (error instanceof ErrorValidacion) {
@@ -206,5 +257,5 @@ export function crearFormulario({ alGuardar } = {}) {
   });
 
   reiniciar();
-  return formulario;
+  return { elemento: tarjeta, editar, cancelar, idEnEdicion: () => editandoId };
 }

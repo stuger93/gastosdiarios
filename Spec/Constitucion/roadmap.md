@@ -22,6 +22,8 @@ Meta: saber cuánto hay en cada cuenta y en qué se gasta.
 - Migración de esquema (sube versión, movimientos previos → "Efectivo").
 - Cuentas con saldo inicial; transferencias (no cuentan como ingreso/gasto); saldos calculados.
 - Resumen mensual, cambio de mes, búsqueda por nota, filtros por categoría/cuenta, CRUD de categorías.
+- Categorías propias: poder crear categorías nuevas además de las predeterminadas (las predeterminadas conservan sus ids).
+- Navegación por pestañas (Registrar, Movimientos, Resumen) en vez de todo en una sola pantalla.
 - Exportar/importar JSON con confirmación y validación sin dañar datos existentes; pruebas con JSON malformado y datos inválidos.
 Riesgo: migración sin perder datos; importación inválida.
 

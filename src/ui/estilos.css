@@ -200,6 +200,25 @@ h2 {
   cursor: pointer;
 }
 
+.boton-secundario {
+  color: var(--acento);
+  background: #ffffff;
+  border: 2px solid var(--acento);
+}
+
+.boton[hidden] {
+  display: none;
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.acciones .boton:first-child {
+  flex: 1;
+}
+
 .boton:disabled {
   opacity: 0.6;
   cursor: progress;
@@ -230,7 +249,7 @@ h2 {
 .fila {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   min-height: var(--alto-tactil);
   padding: 10px 0;
@@ -239,6 +258,45 @@ h2 {
 
 .fila:first-child {
   border-top: 0;
+}
+
+.fila-principal {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  min-height: var(--alto-tactil);
+  padding: 0;
+  font: inherit;
+  font-size: 1rem;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.fila-borrar {
+  flex-shrink: 0;
+  min-width: var(--alto-tactil);
+  min-height: var(--alto-tactil);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--error);
+  background: #ffffff;
+  border: 1px solid var(--error);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.fila-principal:focus-visible,
+.fila-borrar:focus-visible {
+  outline: 3px solid #8ab4f8;
+  outline-offset: 2px;
 }
 
 .fila-datos {

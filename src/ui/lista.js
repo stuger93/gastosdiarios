@@ -1,8 +1,10 @@
 // Lista de movimientos. Es el "tablero de anuncios": cada vez que se lo pide,
 // va al archivo (datos), trae las fichas, las ordena (logica) y las cuelga de
-// nuevo, la más reciente arriba. Todo el texto se pinta con textContent.
+// nuevo, la más reciente arriba. Cada ficha tiene dos zonas tocables: la ficha
+// misma (para corregirla) y un botón Borrar (que antes pregunta con confirm()).
+// Todo el texto se pinta con textContent.
 
-import { listar } from '../datos/movimientos.js';
+import { listar, borrar } from '../datos/movimientos.js';
 import { ordenarRecientes } from '../logica/orden.js';
 import { formatearCOP } from '../logica/dinero.js';
 import { nombreCategoria } from '../logica/categorias.js';
@@ -22,11 +24,11 @@ function fechaParaMostrar(fecha) {
   return `${dia}/${mes}/${anio}`;
 }
 
-function crearFila(movimiento) {
+function crearFila(movimiento, { alEditar, alBorrar }) {
   const esIngreso = movimiento.tipo === 'ingreso';
   const fila = elemento('li', { class: `fila ${esIngreso ? 'fila-ingreso' : 'fila-gasto'}` });
 
-  const datos = elemento('div', { class: 'fila-datos' });
+  const datos = elemento('span', { class: 'fila-datos' });
   datos.append(
     elemento('span', { class: 'fila-categoria' }, nombreCategoria(movimiento.categoriaId) || movimiento.categoriaId),
     elemento('span', { class: 'fila-fecha' }, fechaParaMostrar(movimiento.fecha)),
@@ -42,12 +44,26 @@ function crearFila(movimiento) {
     `${esIngreso ? '+' : '−'} ${formatearCOP(movimiento.monto)} (${esIngreso ? 'ingreso' : 'gasto'})`,
   );
 
-  fila.append(datos, monto);
+  // Tocar la ficha la carga en el formulario para editarla.
+  const principal = elemento('button', { type: 'button', class: 'fila-principal' });
+  principal.setAttribute('aria-label', `Editar movimiento de ${nombreCategoria(movimiento.categoriaId) || 'categoría'}`);
+  principal.append(datos, monto);
+  principal.addEventListener('click', () => alEditar(movimiento));
+
+  const botonBorrar = elemento('button', { type: 'button', class: 'fila-borrar' }, 'Borrar');
+  botonBorrar.addEventListener('click', () => alBorrar(movimiento));
+
+  fila.append(principal, botonBorrar);
   return fila;
 }
 
-/** Crea la sección de la lista. Devuelve { elemento, refrescar }. */
-export function crearLista() {
+/**
+ * Crea la sección de la lista. Devuelve { elemento, refrescar }.
+ *  - alEditar(movimiento): se llama al tocar una ficha.
+ *  - alBorrado(id): se llama después de borrar una ficha, para que quien
+ *    la estuviera editando suelte la edición.
+ */
+export function crearLista({ alEditar = () => {}, alBorrado = () => {} } = {}) {
   const seccion = elemento('section', { class: 'tarjeta' });
   const aviso = elemento('p', { class: 'aviso', role: 'alert' });
   const vacio = elemento('p', { class: 'vacio' }, 'Aún no hay movimientos.');
@@ -62,13 +78,28 @@ export function crearLista() {
     try {
       const ordenados = ordenarRecientes(await listar());
       if (pedido !== ultimoPedido) return;
-      filas.replaceChildren(...ordenados.map(crearFila));
+      filas.replaceChildren(...ordenados.map((m) => crearFila(m, { alEditar, alBorrar })));
       vacio.hidden = ordenados.length > 0;
       aviso.textContent = '';
     } catch {
       if (pedido !== ultimoPedido) return;
       aviso.textContent = 'No se pudieron cargar los movimientos.';
     }
+  }
+
+  async function alBorrar(movimiento) {
+    const categoria = nombreCategoria(movimiento.categoriaId) || 'sin categoría';
+    const texto = `¿Borrar este movimiento?
+${categoria} · ${formatearCOP(movimiento.monto)} · ${fechaParaMostrar(movimiento.fecha)}`;
+    if (!confirm(texto)) return; // cancelar no toca nada
+    try {
+      await borrar(movimiento.id);
+      aviso.textContent = '';
+      alBorrado(movimiento.id);
+    } catch {
+      aviso.textContent = 'No se pudo borrar. Intenta de nuevo.';
+    }
+    await refrescar();
   }
 
   return { elemento: seccion, refrescar };

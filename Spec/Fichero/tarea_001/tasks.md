@@ -61,11 +61,11 @@ Reglas de trabajo:
   Conecta el formulario con `validarMovimiento` y `crear`; muestra errores junto a cada campo (con `textContent`); botón deshabilitado mientras guarda; limpia el formulario al terminar; avisa si la base no abre.
   *Prueba:* manual: guardar uno válido no da error; intentar vacío, `0`, `-5`, `1.5` y `1,5` muestra mensaje y no guarda; con `1.5`, `1,5` y `15.000` el mensaje dice que el monto se escribe sin puntos ni comas. CA-02 a CA-05.
 
-- [ ] **T13. Lista: mostrar movimientos, recientes primero.**
+- [x] **T13. Lista: mostrar movimientos, recientes primero.**
   Al arrancar lista desde `src/datos`, ordena con `ordenarRecientes`, formatea con `formatearCOP`, distingue ingreso/gasto por signo o texto, muestra estado vacío, y se refresca tras guardar. Todo texto con `textContent`.
   *Prueba:* manual: crear tres movimientos con fechas distintas y dos con la misma fecha; el orden es el esperado; una nota con `<img src=x onerror=alert(1)>` se ve como texto y no ejecuta nada. CA-07, CA-13.
 
-- [ ] **T14. Persistencia al cerrar y reabrir.**
+- [x] **T14. Persistencia al cerrar y reabrir.**
   Sin código nuevo si todo está bien; se verifica y se corrige lo que falle.
   *Prueba:* manual: guardar movimientos, cerrar la pestaña (y el navegador), reabrir: siguen ahí. CA-06.
 
