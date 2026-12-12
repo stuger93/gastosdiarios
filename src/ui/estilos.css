@@ -36,6 +36,7 @@ body {
 }
 
 .pantalla {
+  min-width: 0;
   max-width: 480px;
   margin: 0 auto;
   padding: 16px;
@@ -55,6 +56,8 @@ h2 {
 }
 
 .tarjeta {
+  min-width: 0;
+  max-width: 100%;
   background: var(--tarjeta);
   border: 1px solid var(--borde);
   border-radius: 12px;
@@ -68,6 +71,8 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .campo {
@@ -90,7 +95,13 @@ h2 {
 .campo input[type='text'],
 .campo input[type='date'],
 .campo select {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
   min-height: var(--alto-tactil);
   padding: 8px 12px;
   font: inherit;
@@ -110,12 +121,14 @@ h2 {
 /* Tipo: dos botones grandes (radios escondidos pero accesibles). */
 .tipo-opciones {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
+  min-width: 0;
 }
 
 .opcion-tipo {
   position: relative;
+  min-width: 0;
 }
 
 .opcion-tipo input {
@@ -152,7 +165,14 @@ h2 {
   outline-offset: 2px;
 }
 
-/* Mensajes */
+/* Mensajes: los textos largos se parten en vez de ensanchar la página. */
+.error,
+.aviso,
+.exito,
+.vacio {
+  overflow-wrap: anywhere;
+}
+
 .error {
   margin: 0;
   color: var(--error);
@@ -213,6 +233,7 @@ h2 {
 .acciones {
   display: flex;
   gap: 8px;
+  min-width: 0;
 }
 
 .acciones .boton:first-child {
@@ -244,11 +265,14 @@ h2 {
   list-style: none;
   margin: 0;
   padding: 0;
+  min-width: 0;
 }
 
 .fila {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
   gap: 8px;
   min-height: var(--alto-tactil);
   padding: 10px 0;
@@ -264,11 +288,14 @@ h2 {
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
+  min-width: 0;
 }
 
 .fila-acciones {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+  min-width: 0;
 }
 
 .fila-editar {
@@ -310,15 +337,18 @@ h2 {
 .fila-datos {
   display: flex;
   flex-direction: column;
+  flex: 1 1 0;
   min-width: 0;
 }
 
 .fila-categoria {
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .fila-fecha {
   color: var(--suave);
+  overflow-wrap: anywhere;
 }
 
 .fila-nota {
@@ -327,7 +357,10 @@ h2 {
 }
 
 .fila-monto {
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 60%;
+  overflow-wrap: anywhere;
   text-align: right;
   font-weight: 600;
 }
