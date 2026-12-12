@@ -83,11 +83,11 @@ Reglas de trabajo:
   El repo local ya existe (sin remoto): hay que crear el repo en GitHub, añadir `origin` y conectar Netlify (lo coordina el usuario). Push a `main` solo cuando el usuario lo ordene, build en Netlify, sitio abierto.
   *Prueba:* la URL de Netlify abre sin errores en consola; en las herramientas de red aparecen las cabeceras del `netlify.toml` (CSP incluida) y la app funciona bajo esa CSP (crear, editar, borrar). CA-10 (parte web), CA-15.
 
-- [ ] **T18. Prueba en Safari del iPhone.**
+- [x] **T18. Prueba en Safari del iPhone.**
   Pide al usuario abrir la URL en Safari del iPhone y recorrer el flujo completo.
   *Prueba:* manual del usuario: abre, crea, edita, borra, cierra y reabre Safari, los datos persisten; no hay zoom al escribir; el teclado del monto es numérico. CA-10, CA-12, CA-06.
 
-- [ ] **T19. Cierre del sprint.**
+- [x] **T19. Cierre del sprint.**
   1. `npm test` y `npm run build` pasan.
   2. `npm audit`: alto o crítico bloquea (excepción solo con tu aprobación, registrada); los menores se registran.
   3. Revisar que `netlify.toml` conserve cabeceras y CSP.

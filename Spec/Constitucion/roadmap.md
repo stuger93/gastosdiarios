@@ -4,7 +4,7 @@ Leyenda: ⬜ pendiente · 🟦 en curso · ✅ cerrado (con validación real)
 
 | Sprint | Tema | HU | Carpeta | Estado |
 |---|---|---|---|---|
-| 1 | Registrar movimientos | HU-01, HU-02 | Spec/Fichero/tarea_001 | ⬜ |
+| 1 | Registrar movimientos | HU-01, HU-02 | Spec/Fichero/tarea_001 | ✅ |
 | 2 | Cuentas, resumen y respaldo | HU-03, HU-04, HU-05 | Spec/Fichero/tarea_002 | ⬜ |
 | 3 | App instalable en iPhone | HU-06, HU-07 | Spec/Fichero/tarea_003 | ⬜ |
 | 4 | Presupuestos y recurrentes | HU-08, HU-09 | Spec/Fichero/tarea_004 | ⬜ |
@@ -16,6 +16,7 @@ Meta: capturar y corregir ingresos/gastos, guardados en el dispositivo y publica
 - `cuentaId` ya presente con valor "Efectivo".
 - Despliegue en Netlify con `netlify.toml`, que desde ya incluye las cabeceras de seguridad y la CSP (ver `tech.md`), y prueba en iPhone.
 Riesgo: fechas en hora local (regla 2).
+Cierre: 2026-12-12 (ver `Spec/Fichero/tarea_001/validacion.md`). Limitación conocida: el doble toque aún agranda la pantalla en Safari del iPhone; el zoom con dos dedos se deja por accesibilidad. CA-15 espera la confirmación del usuario en la pestaña Red.
 
 ## Sprint 2 — Cuentas, resumen y respaldo
 Meta: saber cuánto hay en cada cuenta y en qué se gasta.
