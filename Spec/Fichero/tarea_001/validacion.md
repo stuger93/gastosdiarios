@@ -24,7 +24,7 @@ Tipos de verificación: **Auto** = prueba de Vitest; **Manual** = pasos en naveg
 | CA-12 | Campos de 16 px o más y teclado numérico en el monto | Revisión: ningún `font-size` de campo por debajo de 16 px en `estilos.css`. Manual en iPhone: al tocar el monto sale teclado numérico y no hay zoom al escribir | Manual | T10, T11, T18 | Pendiente |
 | CA-13 | La nota no se interpreta como HTML | Revisión: no hay `innerHTML` ni `eval` en `src/`. Manual: guardar una nota con `<img src=x onerror=alert(1)>`; se ve como texto, no aparece alerta, tampoco al editar | Manual | T13, T19 | Pendiente |
 | CA-14 | Un dato inválido en edición no se guarda y el original queda intacto | Auto (datos): `actualizar` con monto inválido lanza error y `obtener` devuelve el original. Manual: editar con monto `0`, ver error, recargar y confirmar el valor anterior | Auto + Manual | T09, T15 | Pendiente |
-| CA-15 | `netlify.toml` con CSP y cabeceras, presentes en el sitio publicado | Revisión del archivo contra `tech.md`. Manual: en las herramientas de red del navegador sobre la URL de Netlify, ver `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` y `Permissions-Policy`; la CSP no contiene `unsafe-inline` ni `unsafe-eval`; la app funciona sin errores de CSP en consola | Manual | T02, T17 | Pendiente |
+| CA-15 | `netlify.toml` con CSP y cabeceras, presentes en el sitio publicado | Revisión del archivo contra `tech.md`. Manual: en las herramientas de red del navegador sobre la URL de Netlify, ver `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` y `Permissions-Policy`; la CSP no contiene `unsafe-inline` ni `unsafe-eval`; la app funciona sin errores de CSP en consola | Manual | T02, T17 | Pendiente de cierre (T19). **Nota (T17, 2026-12-12):** en el sitio publicado salen 2 errores de CSP en consola (`style-src` y `script-src`, origen `about:srcdoc`). Los causa la insignia "Powered by Netlify" del plan gratis, que Netlify inyecta con un script y un iframe con código en línea; no viene de nuestro código. **Riesgo aceptado**: no se afloja la CSP por esto (sin `unsafe-inline` ni `unsafe-eval`). Estos dos errores son los únicos esperados; cualquier otro error de CSP sí cuenta como fallo. |
 | CA-16 | `npm test`, `npm run build` y `npm audit` en orden | Ejecutar los tres y pegar el resultado en la sección 3 | Auto | T19 | Pendiente |
 
 ## 2. Casos de prueba automáticos que deben existir (con casos inválidos)
@@ -55,6 +55,7 @@ Tipos de verificación: **Auto** = prueba de Vitest; **Manual** = pasos en naveg
 
 ## 4. Riesgos conocidos y dejados fuera de este sprint
 - Safari puede borrar los datos de un sitio web que no se usa durante mucho tiempo (limpieza de almacenamiento). Aún no hay respaldo; llega con la exportación JSON del sprint 2. Estado: **aceptado para el sprint 1**.
+- La insignia "Powered by Netlify" (plan gratis) provoca 2 errores de CSP en la consola del sitio publicado (`style-src` y `script-src`, origen `about:srcdoc`). No es código nuestro. Estado: **aceptado**; la CSP no se afloja (ver CA-15).
 - No hay pruebas automáticas de la interfaz (exigirían librerías nuevas); la UI se verifica de forma manual.
 
 ## 5. Registro de pruebas manuales

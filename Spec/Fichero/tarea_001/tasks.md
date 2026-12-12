@@ -79,7 +79,7 @@ Reglas de trabajo:
 
 ## Bloque E — Publicación y cierre
 
-- [ ] **T17. Publicar en Netlify.**
+- [x] **T17. Publicar en Netlify.**
   El repo local ya existe (sin remoto): hay que crear el repo en GitHub, añadir `origin` y conectar Netlify (lo coordina el usuario). Push a `main` solo cuando el usuario lo ordene, build en Netlify, sitio abierto.
   *Prueba:* la URL de Netlify abre sin errores en consola; en las herramientas de red aparecen las cabeceras del `netlify.toml` (CSP incluida) y la app funciona bajo esa CSP (crear, editar, borrar). CA-10 (parte web), CA-15.
 
