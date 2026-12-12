@@ -39,11 +39,11 @@ Reglas de trabajo:
 
 ## Bloque C — Datos (`src/datos/`)
 
-- [ ] **T08. Abrir la base y crear/listar movimientos.**
+- [x] **T08. Abrir la base y crear/listar movimientos.**
   `db.js` (base `finanzas`, versión 1, almacén `movimientos`, índice por `fecha`) y `crear` / `listar` en `movimientos.js`; `crear` valida con `validarMovimiento` y rechaza lo inválido sin escribir.
   *Prueba (Vitest + `fake-indexeddb`):* crear uno y listarlo; crear uno inválido lanza error y la lista sigue vacía.
 
-- [ ] **T09. Obtener, actualizar y borrar.**
+- [x] **T09. Obtener, actualizar y borrar.**
   `obtener(id)`, `actualizar(id, datos)` (valida igual que crear; si es inválido, el original queda intacto), `borrar(id)`.
   *Prueba (Vitest + `fake-indexeddb`):* actualizar válido cambia el registro; actualizar inválido lo deja igual; borrar lo quita; borrar un id inexistente no rompe nada.
 
