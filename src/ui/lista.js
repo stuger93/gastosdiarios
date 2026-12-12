@@ -1,7 +1,7 @@
 // Lista de movimientos. Es el "tablero de anuncios": cada vez que se lo pide,
 // va al archivo (datos), trae las fichas, las ordena (logica) y las cuelga de
-// nuevo, la más reciente arriba. Cada ficha tiene dos zonas tocables: la ficha
-// misma (para corregirla) y un botón Borrar (que antes pregunta con confirm()).
+// nuevo, la más reciente arriba. Cada ficha lleva dos botones: Editar (la carga
+// en el formulario) y Borrar (que antes pregunta con confirm()).
 // Todo el texto se pinta con textContent.
 
 import { listar, borrar } from '../datos/movimientos.js';
@@ -44,22 +44,30 @@ function crearFila(movimiento, { alEditar, alBorrar }) {
     `${esIngreso ? '+' : '−'} ${formatearCOP(movimiento.monto)} (${esIngreso ? 'ingreso' : 'gasto'})`,
   );
 
-  // Tocar la ficha la carga en el formulario para editarla.
-  const principal = elemento('button', { type: 'button', class: 'fila-principal' });
-  principal.setAttribute('aria-label', `Editar movimiento de ${nombreCategoria(movimiento.categoriaId) || 'categoría'}`);
-  principal.append(datos, monto);
-  principal.addEventListener('click', () => alEditar(movimiento));
+  // La ficha solo informa; las acciones son botones aparte.
+  const info = elemento('div', { class: 'fila-info' });
+  info.append(datos, monto);
+
+  const botonEditar = elemento('button', { type: 'button', class: 'fila-editar' }, 'Editar');
+  botonEditar.setAttribute(
+    'aria-label',
+    `Editar ${nombreCategoria(movimiento.categoriaId) || 'movimiento'} ${formatearCOP(movimiento.monto)}`,
+  );
+  botonEditar.addEventListener('click', () => alEditar(movimiento));
 
   const botonBorrar = elemento('button', { type: 'button', class: 'fila-borrar' }, 'Borrar');
   botonBorrar.addEventListener('click', () => alBorrar(movimiento));
 
-  fila.append(principal, botonBorrar);
+  const acciones = elemento('div', { class: 'fila-acciones' });
+  acciones.append(botonEditar, botonBorrar);
+
+  fila.append(info, acciones);
   return fila;
 }
 
 /**
  * Crea la sección de la lista. Devuelve { elemento, refrescar }.
- *  - alEditar(movimiento): se llama al tocar una ficha.
+ *  - alEditar(movimiento): se llama al pulsar el botón Editar de una ficha.
  *  - alBorrado(id): se llama después de borrar una ficha, para que quien
  *    la estuviera editando suelte la edición.
  */

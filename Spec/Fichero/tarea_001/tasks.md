@@ -69,11 +69,11 @@ Reglas de trabajo:
   Sin código nuevo si todo está bien; se verifica y se corrige lo que falle.
   *Prueba:* manual: guardar movimientos, cerrar la pestaña (y el navegador), reabrir: siguen ahí. CA-06.
 
-- [ ] **T15. Editar un movimiento.**
+- [x] **T15. Editar un movimiento.**
   Tocar una fila carga el formulario en modo edición (con botón Cancelar); guardar usa `actualizar` con las mismas validaciones.
   *Prueba:* manual: editar monto, categoría, fecha y nota; cambia en la lista y persiste tras recargar; editar con monto `0` muestra error y el original no cambia; Cancelar no cambia nada. CA-08, CA-14.
 
-- [ ] **T16. Borrar con confirmación.**
+- [x] **T16. Borrar con confirmación.**
   Botón Borrar por fila; `confirm()` antes de llamar a `borrar`.
   *Prueba:* manual: cancelar deja el movimiento; aceptar lo quita y sigue quitado tras recargar. Si se borra uno mientras otro está en edición, el formulario no queda apuntando a un movimiento que ya no existe. CA-09.
 
