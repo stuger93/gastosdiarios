@@ -27,12 +27,7 @@ html {
 }
 
 /* Quita el zoom de doble toque en iPhone; el zoom con dos dedos sigue funcionando. */
-html,
-body,
-button,
-input,
-select,
-.fila {
+* {
   touch-action: manipulation;
 }
 
