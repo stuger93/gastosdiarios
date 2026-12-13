@@ -27,9 +27,11 @@ function elemento(etiqueta, atributos = {}, texto) {
  *  - editar(movimiento): pasa al modo edición con los datos de ese movimiento;
  *  - cancelar(): sale del modo edición y deja el formulario como nuevo;
  *  - idEnEdicion(): id del movimiento en edición, o null.
- * `alGuardar` se llama, sin argumentos, cada vez que se guarda (nuevo o editado).
+ * `alGuardar({ editado })` se llama cada vez que se guarda; `editado` dice si
+ * era una corrección. `alCancelar` se llama solo cuando la persona pulsa
+ * Cancelar (no cuando otra parte de la app suelta la edición con cancelar()).
  */
-export function crearFormulario({ alGuardar } = {}) {
+export function crearFormulario({ alGuardar, alCancelar } = {}) {
   const formulario = elemento('form', { class: 'formulario', novalidate: '' });
 
   // ---- Tipo: dos botones grandes (Gasto / Ingreso) ----
@@ -201,7 +203,10 @@ export function crearFormulario({ alGuardar } = {}) {
     reiniciar();
   }
 
-  botonCancelar.addEventListener('click', cancelar);
+  botonCancelar.addEventListener('click', () => {
+    cancelar();
+    if (alCancelar) alCancelar();
+  });
 
   radios.gasto.addEventListener('change', llenarCategorias);
   radios.ingreso.addEventListener('change', llenarCategorias);
@@ -242,8 +247,9 @@ export function crearFormulario({ alGuardar } = {}) {
         await actualizar(id, entrada);
       }
       reiniciar();
-      exito.textContent = id === null ? 'Guardado.' : 'Cambios guardados.';
-      if (alGuardar) alGuardar();
+      // Tras una edición se sale de esta pestaña: un aviso aquí quedaría viejo.
+      if (id === null) exito.textContent = 'Guardado.';
+      if (alGuardar) alGuardar({ editado: id !== null });
     } catch (error) {
       if (error instanceof ErrorValidacion) {
         mostrarErrores(error.errores);

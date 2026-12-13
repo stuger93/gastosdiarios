@@ -1,6 +1,6 @@
 # Plan — Sprint 2a: Pestañas y respaldo
 
-Estado: **pendiente de aprobación**.
+Estado: **aprobado** el 2026-12-12.
 
 ## Idea general
 El respaldo es como sacar fotocopia de la libreta. Exportar es fotocopiar. Importar es cambiar la libreta por la fotocopia: primero se revisa **la fotocopia entera** y solo si está perfecta se hace el cambio, de una sola vez.

@@ -1,6 +1,6 @@
 # Tasks — Sprint 2a: Pestañas y respaldo
 
-Estado: **pendiente de aprobación**.
+Estado: **aprobado** el 2026-12-12.
 
 Reglas de trabajo:
 - Una tarea a la vez, en orden.

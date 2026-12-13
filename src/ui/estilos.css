@@ -1,4 +1,4 @@
-/* Estilos de la pantalla única. Pensados para el pulgar en un celular:
+/* Estilos de la app. Pensados para el pulgar en un celular:
    una columna, letra de 16 px o más y botones de 44 px o más.
    Sin estilos en línea: la CSP no los permite. */
 
@@ -68,6 +68,40 @@ h2 {
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 16px;
+}
+
+/* ---------- Pestañas ---------- */
+
+.pestanas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.pestana {
+  min-width: 0;
+  min-height: var(--alto-tactil);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--suave);
+  background: transparent;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  cursor: pointer;
+}
+
+/* La activa no depende solo del color: negrita y subrayado grueso. */
+.pestana[aria-selected='true'] {
+  color: var(--acento);
+  font-weight: 700;
+  border-bottom-color: var(--acento);
+}
+
+.pestana:focus-visible {
+  outline: 3px solid #8ab4f8;
+  outline-offset: -3px;
 }
 
 /* ---------- Formulario ---------- */
