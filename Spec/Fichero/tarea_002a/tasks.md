@@ -11,25 +11,25 @@ Reglas de trabajo:
 
 ## Bloque A — Pestañas
 
-- [ ] **T01. Pestañas Registrar y Movimientos.**
+- [x] **T01. Pestañas Registrar y Movimientos.**
   `pestanas.js`, `app.js` y estilos. Abre en Registrar; el formulario queda en una pestaña y la lista en la otra.
   *Prueba:* manual (`npm run dev`, vista móvil): cambiar de pestaña; lo escrito en el formulario sigue ahí; la activa se distingue sin color; crear y borrar funcionan. CA-01, CA-02.
 
-- [ ] **T02. Editar entre pestañas.**
+- [x] **T02. Editar entre pestañas.**
   Editar lleva a Registrar; guardar cambios o Cancelar vuelve a Movimientos; guardar uno nuevo se queda en Registrar.
   *Prueba:* manual: los tres recorridos; editar con monto `0` se queda en Registrar con el error; borrar el movimiento que se está editando deja el formulario como nuevo. CA-03, CA-04.
 
 ## Bloque B — Lógica del respaldo (solo pruebas, nada visible)
 
-- [ ] **T03. Nombre y armado del respaldo.**
+- [x] **T03. Nombre y armado del respaldo.**
   `nombreRespaldo` y `crearRespaldo`.
   *Prueba (Vitest):* a las 23:30 y a las 00:30 da la fecha local; el respaldo trae `app`, `version: 1`, `exportado` y los 8 campos de cada movimiento; lista vacía válida; no modifica la entrada. CA-05, CA-06.
 
-- [ ] **T04. Revisión del archivo (importación inválida, parte 1).**
+- [x] **T04. Revisión del archivo (importación inválida, parte 1).**
   `leerRespaldo`: JSON y sobre del archivo.
   *Prueba (Vitest):* se rechazan con mensaje: vacío, solo espacios, `hola`, JSON cortado, raíz lista / número / texto / `null`, falta `app`, `version`, `exportado` o `movimientos`, sobra un campo, `app` distinta, `version` `2` (mensaje de versión más nueva), `"1"` o `0`, `exportado` `2026-02-30`, `movimientos` que no es lista. Un respaldo correcto se acepta. CA-10, CA-11.
 
-- [ ] **T05. Revisión de cada movimiento (importación inválida, parte 2).**
+- [x] **T05. Revisión de cada movimiento (importación inválida, parte 2).**
   *Prueba (Vitest):* se rechazan: elemento que no es objeto; campo faltante o sobrante; `monto` vacío, `"15000"`, `0`, `-5`, `1.5`, sobre el máximo, `null`; fecha inexistente; tipo `transferencia`; categoría inexistente o de otro tipo; `cuentaId` distinta; `cuentaDestinoId` distinta de `null`; nota de 201 caracteres, `null` o número; `id` repetido, `0`, `-1`, `1.5`, `"1"` o mayor de 1.000.000.000. Un archivo con uno bueno y uno malo se rechaza entero y el mensaje dice la posición. CA-12.
 
 ## Bloque C — Datos

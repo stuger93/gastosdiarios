@@ -36,7 +36,7 @@ No se tocan `netlify.toml`, `db.js`, `package.json` ni `.gitignore` (ya excluye 
 ### Lógica del respaldo (`src/logica/respaldo.js`, sin tocar la base ni la pantalla)
 5. `nombreRespaldo(ahora)` usa `hoyLocal` (nunca `toISOString()`).
 6. `crearRespaldo(movimientos, ahora)` arma `{ app, version: 1, exportado, movimientos }` copiando solo los 8 campos conocidos.
-7. `leerRespaldo(texto)` devuelve `{ ok, respaldo }` o `{ ok: false, error }`. Revisa en este orden: JSON bien formado → raíz objeto → campos exactos → `app` → `version` → `exportado` → `movimientos` → cada movimiento → ids repetidos. Se detiene en el primer problema y dice la posición del movimiento (contando desde 1).
+7. `leerRespaldo(texto)` devuelve `{ ok, respaldo }` o `{ ok: false, error }`. Revisa en este orden: JSON bien formado → raíz objeto → campos que faltan → `app` → `version` → campos de más (así un respaldo de una versión más nueva, con campos nuevos, da el mensaje correcto) → `exportado` → `movimientos` → cada movimiento → ids repetidos. Se detiene en el primer problema y dice la posición del movimiento (contando desde 1).
 8. **Revisión estricta antes de reutilizar `validarMovimiento`.** La validación del formulario es tolerante a propósito (acepta `"15000"` como texto, trata la nota ausente como vacía y pone `cuentaId` ella misma). Al importar eso no sirve, así que primero se exigen los tipos exactos, `cuentaId: "Efectivo"` y `cuentaDestinoId: null`, y después se usa `validarMovimiento` para los rangos.
 9. El límite de 10 MB (10 × 1024 × 1024 bytes) se comprueba con el tamaño del archivo **antes** de leerlo.
 

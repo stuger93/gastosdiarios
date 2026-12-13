@@ -1,6 +1,6 @@
 # Validación — Sprint 2a: Pestañas y respaldo
 
-Estado: **sin empezar**. Todo figura como `No probado` hasta que se pruebe de verdad.
+Estado: **en curso** (bloques A y B). Lo que no se ha probado figura como `No probado`.
 
 Valores de resultado: `Pasó` · `Falló (detalle)` · `No probado` · `Pendiente` (falta una confirmación concreta).
 Tipos: **Auto** = prueba de Vitest; **Manual** = pasos en navegador o iPhone.
@@ -9,18 +9,18 @@ Tipos: **Auto** = prueba de Vitest; **Manual** = pasos en navegador o iPhone.
 
 | ID | Criterio | Cómo se verifica | Tipo | Tarea | Resultado |
 |---|---|---|---|---|---|
-| CA-01 | Dos pestañas, abre en Registrar, marca la activa | Abrir la app y cambiar de pestaña | Manual | T01 | No probado |
-| CA-02 | Cambiar de pestaña no borra lo escrito | Escribir monto y nota sin guardar, ir a Movimientos y volver | Manual | T01 | No probado |
-| CA-03 | Editar va a Registrar; guardar o cancelar vuelve | Recorrer ambos caminos y también crear uno nuevo | Manual | T02 | No probado |
-| CA-04 | Crear, editar y borrar siguen funcionando | Pruebas actuales en verde y recorrido manual | Auto + Manual | T02 | No probado |
-| CA-05 | Nombre `respaldo-AAAA-MM-DD.json` y excluido de git | Auto: `nombreRespaldo` a las 23:30 y 00:30. Manual: ver el archivo descargado. `git check-ignore -v` sobre ese nombre | Auto + Manual | T03, T07 | No probado |
-| CA-06 | Incluye `app`, `version`, `exportado` y todos los campos | Auto: `crearRespaldo`. Manual: abrir el archivo | Auto + Manual | T03, T07 | No probado |
+| CA-01 | Dos pestañas, abre en Registrar, marca la activa | Abrir la app y cambiar de pestaña | Manual | T01 | **Pasó** (usuario, a mano, 2026-12-12) |
+| CA-02 | Cambiar de pestaña no borra lo escrito | Escribir monto y nota sin guardar, ir a Movimientos y volver | Manual | T01 | **Pasó** (usuario, a mano, 2026-12-12) |
+| CA-03 | Editar va a Registrar; guardar o cancelar vuelve | Recorrer ambos caminos y también crear uno nuevo | Manual | T02 | **Pasó** (usuario, a mano, 2026-12-12) |
+| CA-04 | Crear, editar y borrar siguen funcionando | Pruebas actuales en verde y recorrido manual | Auto + Manual | T02 | **Pasó** (Auto en verde; Manual: usuario, 2026-12-12) |
+| CA-05 | Nombre `respaldo-AAAA-MM-DD.json` y excluido de git | Auto: `nombreRespaldo` a las 23:30 y 00:30. Manual: ver el archivo descargado. `git check-ignore -v` sobre ese nombre | Auto + Manual | T03, T07 | **Parcial**: Auto (fecha local) **Pasó**; archivo descargado y git **No probado** |
+| CA-06 | Incluye `app`, `version`, `exportado` y todos los campos | Auto: `crearRespaldo`. Manual: abrir el archivo | Auto + Manual | T03, T07 | **Parcial**: Auto **Pasó**; Manual **No probado** |
 | CA-07 | Aviso de archivo sin cifrar junto a Exportar | Verlo en computadora y en iPhone | Manual | T07 | No probado |
 | CA-08 | Ida y vuelta deja lo mismo | Auto: exportar, cambiar, importar y comparar. Manual: exportar, borrar uno, importar | Auto + Manual | T06, T08 | No probado |
 | CA-09 | Confirmación con los dos números y aviso de reemplazo; cancelar no cambia | Importar con actuales ≠ archivo; leer el mensaje; Cancelar | Manual | T08 | No probado |
-| CA-10 | No JSON o mal formado no daña | Auto: casos de T04. Manual: archivos M1 y M2 | Auto + Manual | T04, T08 | No probado |
-| CA-11 | Estructura u otra versión no daña | Auto: casos de T04. Manual: archivo M3 | Auto + Manual | T04, T08 | No probado |
-| CA-12 | Un movimiento malo rechaza todo | Auto: casos de T05. Manual: archivos M4 y M5 | Auto + Manual | T05, T08 | No probado |
+| CA-10 | No JSON o mal formado no daña | Auto: casos de T04. Manual: archivos M1 y M2 | Auto + Manual | T04, T08 | **Parcial**: Auto **Pasó**; Manual **No probado** |
+| CA-11 | Estructura u otra versión no daña | Auto: casos de T04. Manual: archivo M3 | Auto + Manual | T04, T08 | **Parcial**: Auto **Pasó**; Manual **No probado** |
+| CA-12 | Un movimiento malo rechaza todo | Auto: casos de T05. Manual: archivos M4 y M5 | Auto + Manual | T05, T08 | **Parcial**: Auto **Pasó**; Manual **No probado** |
 | CA-13 | Fallo a la mitad conserva lo anterior | Auto: forzar el fallo de la segunda escritura | Auto | T06 | No probado |
 | CA-14 | Ids conservados y sin choques al crear después | Auto: comparar ids y crear después de importar. Manual: crear uno tras importar y ver que no desaparece ninguno | Auto + Manual | T06, T08 | No probado |
 | CA-15 | Nota importada con HTML se ve como texto | Archivo M6: no aparece alerta, ni al editar | Manual | T08 | No probado |
@@ -86,4 +86,4 @@ hola
 
 | Fecha | Dispositivo y navegador | Tarea / CA | Observación |
 |---|---|---|---|
-| | | | |
+| 2026-12-12 | No indicado (prueba a mano del usuario) | T01, T02 / CA-01 a CA-04 | El usuario confirmó que el bloque A funciona |
