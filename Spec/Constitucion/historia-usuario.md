@@ -21,21 +21,27 @@
 - [ ] Antes de borrar pide confirmación.
 - [ ] La app está publicada en Netlify y abre en el iPhone.
 
-## Sprint 2 — Cuentas, resumen y respaldo
+## Sprint 2a — Pestañas y respaldo
+**HU-05.** Como usuario, quiero exportar e importar un respaldo, para no perder mis datos.
+- [ ] Exporta un archivo JSON con todos los datos, llamado `respaldo-AAAA-MM-DD.json`.
+- [ ] Antes de reemplazar datos al importar, pide confirmación.
+- [ ] Un archivo inválido no daña lo que ya existe.
+- [ ] La app se navega con las pestañas Registrar y Movimientos.
+
+## Sprint 2b — Categorías propias, cuentas y transferencias
 **HU-03.** Como usuario, quiero manejar cuentas y transferir entre ellas, para saber cuánto hay en cada una.
 - [ ] Puedo crear cuentas con saldo inicial.
 - [ ] Una transferencia resta en una cuenta y suma en otra, sin contar como ingreso ni gasto.
 - [ ] Los movimientos del sprint 1 quedan en la cuenta "Efectivo".
 
-**HU-04.** Como usuario, quiero ver el resumen del mes y filtrar, para entender mis gastos.
+**HU-04 (categorías).** Como usuario, quiero manejar mis categorías, para clasificar a mi manera.
+- [ ] Puedo crear, editar y borrar categorías.
+- [ ] Solo puedo borrar una categoría sin movimientos; si tiene, veo un mensaje claro.
+
+## Sprint 2c — Resumen y filtros
+**HU-04 (resumen).** Como usuario, quiero ver el resumen del mes y filtrar, para entender mis gastos.
 - [ ] Muestra ingresos, gastos, balance y total por categoría.
 - [ ] Puedo cambiar de mes, buscar por nota y filtrar por categoría o cuenta.
-- [ ] Puedo crear y editar categorías.
-
-**HU-05.** Como usuario, quiero exportar e importar un respaldo, para no perder mis datos.
-- [ ] Exporta un archivo JSON con todos los datos.
-- [ ] Antes de reemplazar datos al importar, pide confirmación.
-- [ ] Un archivo inválido no daña lo que ya existe.
 
 ## Sprint 3 — App instalable en iPhone
 **HU-06.** Como usuario, quiero instalar la app en la pantalla de inicio y usarla sin internet.
