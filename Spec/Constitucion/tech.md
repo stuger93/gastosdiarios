@@ -18,7 +18,7 @@ CLAUDE.md
 .claude/skills/flujo-sdd/SKILL.md
 Spec/
   Constitucion/   mision.md, tech.md, roadmap.md, historia-usuario.md
-  Fichero/        tarea_001/ ... tarea_004/
+  Fichero/        tarea_001/, tarea_002a/, tarea_002b/, tarea_002c/, tarea_003/, tarea_004/
 src/
   datos/          acceso a IndexedDB
   logica/         cálculos puros (con pruebas)
