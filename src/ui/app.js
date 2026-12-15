@@ -9,6 +9,7 @@ import { abrirBase } from '../datos/db.js';
 import { crearFormulario } from './formulario.js';
 import { crearLista } from './lista.js';
 import { crearPestanas } from './pestanas.js';
+import { crearRespaldoUI } from './respaldo.js';
 
 function elemento(etiqueta, atributos = {}, texto) {
   const nodo = document.createElement(etiqueta);
@@ -45,9 +46,12 @@ export function montarApp(raiz) {
     },
     alCancelar: () => pestanas.activar('movimientos'),
   });
+  // Movimientos: la lista y, al final, el respaldo.
+  const panelMovimientos = elemento('div', { class: 'panel-movimientos' });
+  panelMovimientos.append(lista.elemento, crearRespaldoUI().elemento);
   pestanas = crearPestanas([
     { id: 'registrar', rotulo: 'Registrar', contenido: formulario.elemento },
-    { id: 'movimientos', rotulo: 'Movimientos', contenido: lista.elemento },
+    { id: 'movimientos', rotulo: 'Movimientos', contenido: panelMovimientos },
   ]);
 
   pantalla.append(elemento('h1', {}, 'Gastos de casa'), avisoBase, ...pestanas.elementos);

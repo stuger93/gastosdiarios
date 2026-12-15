@@ -39,7 +39,7 @@ Reglas de trabajo:
 
 ## Bloque D — Interfaz del respaldo
 
-- [ ] **T07. Exportar.**
+- [x] **T07. Exportar.**
   Sección Respaldo al final de Movimientos, botón y aviso de archivo sin cifrar.
   *Prueba:* manual: descarga `respaldo-AAAA-MM-DD.json` con la fecha de hoy; al abrirlo se ven `version` y todos los movimientos, con tildes correctas; se ve el aviso. CA-05, CA-06, CA-07, CA-18.
 

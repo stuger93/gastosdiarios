@@ -289,6 +289,20 @@ h2 {
   outline-offset: 2px;
 }
 
+/* ---------- Respaldo ---------- */
+
+.nota-respaldo {
+  margin: 12px 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.nota-respaldo + .aviso,
+.nota-respaldo + .aviso + .exito {
+  margin-top: 12px;
+}
+
 /* ---------- Lista ---------- */
 
 .vacio {
