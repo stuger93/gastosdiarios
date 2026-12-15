@@ -9,6 +9,7 @@ import {
   validarTamano,
   leerRespaldo,
   validarMovimientosRespaldo,
+  textoConfirmacion,
 } from './respaldo.js';
 import { validarMovimiento } from './movimiento.js';
 
@@ -289,5 +290,36 @@ describe('validarMovimientosRespaldo', () => {
 
   it('rechaza algo que no es una lista', () => {
     expect(validarMovimientosRespaldo(undefined).ok).toBe(false);
+  });
+});
+
+describe('textoConfirmacion', () => {
+  const respaldo = { exportado: '2026-12-05', movimientos: [{ id: 1 }, { id: 2 }, { id: 3 }] };
+
+  it('muestra los movimientos actuales y los del archivo', () => {
+    const texto = textoConfirmacion(7, respaldo);
+    expect(texto).toContain('Movimientos actuales: 7');
+    expect(texto).toContain('Movimientos en el archivo: 3');
+  });
+
+  it('muestra la fecha del respaldo como DD/MM/AAAA', () => {
+    expect(textoConfirmacion(0, respaldo)).toContain('Fecha del respaldo: 05/12/2026');
+  });
+
+  it('avisa que se reemplazan TODOS y que no se puede deshacer', () => {
+    const texto = textoConfirmacion(7, respaldo);
+    expect(texto).toContain('Se reemplazarán TODOS los movimientos actuales.');
+    expect(texto).toContain('Esto no se puede deshacer.');
+  });
+
+  it('termina con la línea de exportar primero', () => {
+    const lineas = textoConfirmacion(7, respaldo).split('\n');
+    expect(lineas.at(-1)).toBe('Si no tienes una copia de lo actual, cancela y exporta primero.');
+  });
+
+  it('funciona con 0 actuales y archivo vacío', () => {
+    const texto = textoConfirmacion(0, { exportado: '2026-01-31', movimientos: [] });
+    expect(texto).toContain('Movimientos actuales: 0');
+    expect(texto).toContain('Movimientos en el archivo: 0');
   });
 });

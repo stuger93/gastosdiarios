@@ -291,6 +291,12 @@ h2 {
 
 /* ---------- Respaldo ---------- */
 
+.acciones-respaldo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .nota-respaldo {
   margin: 12px 0 0;
   font-size: 1rem;

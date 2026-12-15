@@ -48,7 +48,13 @@ export function montarApp(raiz) {
   });
   // Movimientos: la lista y, al final, el respaldo.
   const panelMovimientos = elemento('div', { class: 'panel-movimientos' });
-  panelMovimientos.append(lista.elemento, crearRespaldoUI().elemento);
+  panelMovimientos.append(lista.elemento, crearRespaldoUI({
+      alImportar: async () => {
+        // Se suelta cualquier edición abierta: la ficha puede haber desaparecido.
+        if (formulario.idEnEdicion() !== null) formulario.cancelar();
+        await lista.refrescar();
+      },
+    }).elemento);
   pestanas = crearPestanas([
     { id: 'registrar', rotulo: 'Registrar', contenido: formulario.elemento },
     { id: 'movimientos', rotulo: 'Movimientos', contenido: panelMovimientos },

@@ -1,6 +1,6 @@
 # Validación — Sprint 2a: Pestañas y respaldo
 
-Estado: **en curso** (bloques A y B). Lo que no se ha probado figura como `No probado`.
+Estado: **en curso** (bloques A a D). Lo que no se ha probado figura como `No probado`.
 
 Valores de resultado: `Pasó` · `Falló (detalle)` · `No probado` · `Pendiente` (falta una confirmación concreta).
 Tipos: **Auto** = prueba de Vitest; **Manual** = pasos en navegador o iPhone.
@@ -13,9 +13,9 @@ Tipos: **Auto** = prueba de Vitest; **Manual** = pasos en navegador o iPhone.
 | CA-02 | Cambiar de pestaña no borra lo escrito | Escribir monto y nota sin guardar, ir a Movimientos y volver | Manual | T01 | **Pasó** (usuario, a mano, 2026-12-12) |
 | CA-03 | Editar va a Registrar; guardar o cancelar vuelve | Recorrer ambos caminos y también crear uno nuevo | Manual | T02 | **Pasó** (usuario, a mano, 2026-12-12) |
 | CA-04 | Crear, editar y borrar siguen funcionando | Pruebas actuales en verde y recorrido manual | Auto + Manual | T02 | **Pasó** (Auto en verde; Manual: usuario, 2026-12-12) |
-| CA-05 | Nombre `respaldo-AAAA-MM-DD.json` y excluido de git | Auto: `nombreRespaldo` a las 23:30 y 00:30. Manual: ver el archivo descargado. `git check-ignore -v` sobre ese nombre | Auto + Manual | T03, T07 | **Parcial**: Auto (fecha local) **Pasó**; archivo descargado y git **No probado** |
-| CA-06 | Incluye `app`, `version`, `exportado` y todos los campos | Auto: `crearRespaldo`. Manual: abrir el archivo | Auto + Manual | T03, T07 | **Parcial**: Auto **Pasó**; Manual **No probado** |
-| CA-07 | Aviso de archivo sin cifrar junto a Exportar | Verlo en computadora y en iPhone | Manual | T07 | No probado |
+| CA-05 | Nombre `respaldo-AAAA-MM-DD.json` y excluido de git | Auto: `nombreRespaldo` a las 23:30 y 00:30. Manual: ver el archivo descargado. `git check-ignore -v` sobre ese nombre | Auto + Manual | T03, T07 | **Pasó en computador; falta iPhone** (Auto fecha local; archivo descargado y `git check-ignore` probados a mano 2026-12-15) |
+| CA-06 | Incluye `app`, `version`, `exportado` y todos los campos | Auto: `crearRespaldo`. Manual: abrir el archivo | Auto + Manual | T03, T07 | **Pasó en computador; falta iPhone** (Auto; archivo abierto a mano 2026-12-15) |
+| CA-07 | Aviso de archivo sin cifrar junto a Exportar | Verlo en computadora y en iPhone | Manual | T07 | **Pasó en computador; falta iPhone** (2026-12-15) |
 | CA-08 | Ida y vuelta deja lo mismo | Auto: exportar, cambiar, importar y comparar. Manual: exportar, borrar uno, importar | Auto + Manual | T06, T08 | **Parcial**: Auto **Pasó** (T06, `fake-indexeddb`); Manual **No probado** |
 | CA-09 | Confirmación con los dos números y aviso de reemplazo; cancelar no cambia | Importar con actuales ≠ archivo; leer el mensaje; Cancelar | Manual | T08 | No probado |
 | CA-10 | No JSON o mal formado no daña | Auto: casos de T04. Manual: archivos M1 y M2 | Auto + Manual | T04, T08 | **Parcial**: Auto **Pasó**; Manual **No probado** |
@@ -26,7 +26,7 @@ Tipos: **Auto** = prueba de Vitest; **Manual** = pasos en navegador o iPhone.
 | CA-15 | Nota importada con HTML se ve como texto | Archivo M6: no aparece alerta, ni al editar | Manual | T08 | No probado |
 | CA-16 | Funciona en iPhone y computadora, publicado | Exportar e importar en ambos | Manual | T09 | No probado |
 | CA-17 | Cabeceras y CSP sin cambios ni errores nuevos | `git diff` de `netlify.toml` vacío; consola del sitio: solo los 2 errores conocidos de la insignia de Netlify | Manual | T09, T10 | No probado |
-| CA-18 | Usable con el pulgar, campos de 16 px o más | Revisar `estilos.css` y probar en iPhone | Manual | T07, T09 | No probado |
+| CA-18 | Usable con el pulgar, campos de 16 px o más | Revisar `estilos.css` y probar en iPhone | Manual | T07, T09 | **Pasó en computador; falta iPhone** (2026-12-15) |
 | CA-19 | `npm test`, `npm run build`, `npm audit`; sin librerías nuevas | Ejecutar y registrar en la sección 3; `package.json` sin dependencias nuevas | Auto | T10 | No probado |
 
 ## 2. Archivos de ejemplo para la importación inválida
@@ -87,3 +87,4 @@ hola
 | Fecha | Dispositivo y navegador | Tarea / CA | Observación |
 |---|---|---|---|
 | 2026-12-12 | No indicado (prueba a mano del usuario) | T01, T02 / CA-01 a CA-04 | El usuario confirmó que el bloque A funciona |
+| 2026-12-15 | Computador, `npm run dev` (prueba a mano del usuario) | T07 / CA-05 a CA-07, CA-18 | Exportar descarga `respaldo-AAAA-MM-DD.json` con `app`, `version` 1, `exportado` y los movimientos con tildes y ñ correctas; sin movimientos sale la lista vacía; la lista no cambia al exportar; `git check-ignore` confirma que el nombre está excluido. **Falta probar en iPhone.** |

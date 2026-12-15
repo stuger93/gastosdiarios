@@ -164,3 +164,21 @@ export function leerRespaldo(texto) {
     error: '',
   };
 }
+
+/**
+ * Texto de la pregunta antes de reemplazar. `actuales` es cuántos movimientos
+ * hay ahora; `respaldo` es el ya revisado por `leerRespaldo`.
+ */
+export function textoConfirmacion(actuales, respaldo) {
+  const [anio, mes, dia] = respaldo.exportado.split('-'); // sin crear fechas
+  return [
+    '¿Reemplazar los movimientos con este respaldo?',
+    '',
+    `Movimientos actuales: ${actuales}`,
+    `Movimientos en el archivo: ${respaldo.movimientos.length}`,
+    `Fecha del respaldo: ${dia}/${mes}/${anio}`,
+    '',
+    'Se reemplazarán TODOS los movimientos actuales. Esto no se puede deshacer.',
+    'Si no tienes una copia de lo actual, cancela y exporta primero.',
+  ].join('\n');
+}
