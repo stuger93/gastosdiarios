@@ -1,8 +1,9 @@
 import 'fake-indexeddb/auto';
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { deleteDB } from 'idb';
 import { NOMBRE_BASE, cerrarBase, abrirBase, ALMACEN_MOVIMIENTOS } from './db.js';
-import { crear, listar, obtener, actualizar, borrar, ErrorValidacion } from './movimientos.js';
+import { crear, listar, obtener, actualizar, borrar, reemplazarTodo, ErrorValidacion } from './movimientos.js';
+import { crearRespaldo, leerRespaldo } from '../logica/respaldo.js';
 
 function gasto(extra = {}) {
   return { tipo: 'gasto', monto: '15000', fecha: '2026-03-10', categoriaId: 'comida', nota: 'Almuerzo', ...extra };
@@ -196,5 +197,123 @@ describe('borrar', () => {
     const creado = await crear(gasto());
     await borrar(creado.id);
     await expect(borrar(creado.id)).resolves.toBeUndefined();
+  });
+});
+
+describe('reemplazarTodo', () => {
+  // Movimiento tal como viene en un respaldo (con id y los 8 campos).
+  function deRespaldo(id, extra = {}) {
+    return {
+      id,
+      tipo: 'gasto',
+      monto: 1000 * id,
+      fecha: '2026-03-10',
+      categoriaId: 'comida',
+      cuentaId: 'Efectivo',
+      cuentaDestinoId: null,
+      nota: `nota ${id}`,
+      ...extra,
+    };
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('reemplaza lo anterior y conserva los ids del archivo', async () => {
+    await crear(gasto());
+    await crear(gasto());
+    const lista = [deRespaldo(7), deRespaldo(42), deRespaldo(3)];
+    expect(await reemplazarTodo(lista)).toBe(3);
+    const guardados = (await listar()).sort((a, b) => a.id - b.id);
+    expect(guardados).toEqual([deRespaldo(3), deRespaldo(7), deRespaldo(42)]);
+  });
+
+  it.each([
+    ['un dato inválido', [deRespaldo(1), deRespaldo(2, { monto: 0 })]],
+    ['un id repetido', [deRespaldo(1), deRespaldo(1)]],
+    ['un campo de más', [deRespaldo(1, { extra: 'x' })]],
+    ['algo que no es una lista', { movimientos: [] }],
+    ['null', null],
+  ])('un archivo rechazado (%s) deja la base igual', async (_nombre, lista) => {
+    const a = await crear(gasto());
+    const b = await crear(gasto({ monto: '5000' }));
+    await expect(reemplazarTodo(lista)).rejects.toThrow();
+    expect((await listar()).sort((x, y) => x.id - y.id)).toEqual([a, b]);
+  });
+
+  it('si falla a la mitad quedan los datos anteriores', async () => {
+    const a = await crear(gasto());
+    const b = await crear(gasto({ monto: '5000' }));
+
+    // Hace fallar la segunda escritura de movimientos importados.
+    const original = IDBObjectStore.prototype.add;
+    let llamadas = 0;
+    vi.spyOn(IDBObjectStore.prototype, 'add').mockImplementation(function (...args) {
+      llamadas += 1;
+      if (llamadas === 2) throw new Error('fallo forzado');
+      return original.apply(this, args);
+    });
+
+    await expect(reemplazarTodo([deRespaldo(10), deRespaldo(11), deRespaldo(12)])).rejects.toThrow('fallo forzado');
+    expect(llamadas).toBe(2);
+    vi.restoreAllMocks();
+
+    expect((await listar()).sort((x, y) => x.id - y.id)).toEqual([a, b]);
+  });
+
+  it('con una lista vacía deja la base vacía', async () => {
+    await crear(gasto());
+    expect(await reemplazarTodo([])).toBe(0);
+    expect(await listar()).toEqual([]);
+  });
+
+  it('con una lista vacía sobre una base vacía no falla', async () => {
+    expect(await reemplazarTodo([])).toBe(0);
+    expect(await listar()).toEqual([]);
+  });
+
+  it('crear después de importar da un id mayor que los importados y no pisa ninguno', async () => {
+    await reemplazarTodo([deRespaldo(5), deRespaldo(20)]);
+    const nuevo = await crear(gasto());
+    expect(nuevo.id).toBeGreaterThan(20);
+    const ids = (await listar()).map((m) => m.id).sort((x, y) => x - y);
+    expect(ids).toEqual([5, 20, nuevo.id]);
+  });
+
+  it('el id nuevo es mayor que cualquiera usado antes, aunque ese movimiento ya no exista', async () => {
+    await crear(gasto());
+    await crear(gasto());
+    const ultimo = await crear(gasto()); // id 3
+    await reemplazarTodo([deRespaldo(1)]); // los ids 2 y 3 desaparecen
+    const nuevo = await crear(gasto());
+    expect(nuevo.id).toBeGreaterThan(ultimo.id);
+  });
+
+  it('crear después de reemplazar con lista vacía tampoco reutiliza ids viejos', async () => {
+    const viejo = await crear(gasto());
+    await reemplazarTodo([]);
+    const nuevo = await crear(gasto());
+    expect(nuevo.id).toBeGreaterThan(viejo.id);
+  });
+
+  it('ida y vuelta: exportar, cambiar e importar deja exactamente lo mismo', async () => {
+    await crear(gasto());
+    await crear(gasto({ tipo: 'ingreso', categoriaId: 'salario', monto: '2000000', nota: '' }));
+    await crear(gasto({ monto: '8000', fecha: '2026-04-01', nota: '<b>hola</b>' }));
+    const antes = (await listar()).sort((x, y) => x.id - y.id);
+
+    const texto = JSON.stringify(crearRespaldo(await listar()));
+
+    // Se cambia la base: se borra uno, se edita otro y se crea uno nuevo.
+    await borrar(antes[0].id);
+    await actualizar(antes[1].id, gasto({ monto: '1' }));
+    await crear(gasto({ monto: '999' }));
+
+    const leido = leerRespaldo(texto);
+    expect(leido.ok).toBe(true);
+    await reemplazarTodo(leido.respaldo.movimientos);
+
+    expect((await listar()).sort((x, y) => x.id - y.id)).toEqual(antes);
   });
 });

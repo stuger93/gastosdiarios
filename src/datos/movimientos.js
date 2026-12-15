@@ -4,6 +4,7 @@
 
 import { abrirBase, ALMACEN_MOVIMIENTOS } from './db.js';
 import { validarMovimiento } from '../logica/movimiento.js';
+import { validarMovimientosRespaldo } from '../logica/respaldo.js';
 
 /** Error que lleva los mensajes por campo para que la UI los muestre. */
 export class ErrorValidacion extends Error {
@@ -66,6 +67,41 @@ export async function actualizar(id, datos) {
   await tx.store.put(actualizado);
   await tx.done;
   return actualizado;
+}
+
+/**
+ * Cambia TODOS los movimientos por los de un respaldo, todo o nada.
+ * Conserva los ids del archivo. Devuelve cuántos quedaron guardados.
+ *
+ * Toda la revisión va antes de abrir la transacción; dentro solo se hacen
+ * operaciones de IndexedDB (si se esperara otra cosa, la transacción podría
+ * cerrarse sola a la mitad).
+ */
+export async function reemplazarTodo(lista) {
+  const revision = validarMovimientosRespaldo(lista); // segunda barrera
+  if (!revision.ok) throw new Error(revision.error);
+
+  const db = await abrirBase();
+  const tx = db.transaction(ALMACEN_MOVIMIENTOS, 'readwrite');
+  const pendientes = [tx.done];
+  try {
+    pendientes.push(tx.store.clear());
+    for (const movimiento of revision.movimientos) {
+      pendientes.push(tx.store.add(movimiento));
+    }
+    await Promise.all(pendientes);
+  } catch (error) {
+    // Un error lanzado antes de que la base reciba la orden no cancela solo.
+    try {
+      tx.abort();
+    } catch {
+      // Ya estaba cancelada o terminada.
+    }
+    // Las promesas sueltas fallarán por la cancelación: ya no importan.
+    for (const p of pendientes) p.catch(() => {});
+    throw error;
+  }
+  return revision.movimientos.length;
 }
 
 /** Borra un movimiento. Si el id no existe o no es válido, no hace nada. */

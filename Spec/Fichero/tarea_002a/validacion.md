@@ -16,13 +16,13 @@ Tipos: **Auto** = prueba de Vitest; **Manual** = pasos en navegador o iPhone.
 | CA-05 | Nombre `respaldo-AAAA-MM-DD.json` y excluido de git | Auto: `nombreRespaldo` a las 23:30 y 00:30. Manual: ver el archivo descargado. `git check-ignore -v` sobre ese nombre | Auto + Manual | T03, T07 | **Parcial**: Auto (fecha local) **Pasó**; archivo descargado y git **No probado** |
 | CA-06 | Incluye `app`, `version`, `exportado` y todos los campos | Auto: `crearRespaldo`. Manual: abrir el archivo | Auto + Manual | T03, T07 | **Parcial**: Auto **Pasó**; Manual **No probado** |
 | CA-07 | Aviso de archivo sin cifrar junto a Exportar | Verlo en computadora y en iPhone | Manual | T07 | No probado |
-| CA-08 | Ida y vuelta deja lo mismo | Auto: exportar, cambiar, importar y comparar. Manual: exportar, borrar uno, importar | Auto + Manual | T06, T08 | No probado |
+| CA-08 | Ida y vuelta deja lo mismo | Auto: exportar, cambiar, importar y comparar. Manual: exportar, borrar uno, importar | Auto + Manual | T06, T08 | **Parcial**: Auto **Pasó** (T06, `fake-indexeddb`); Manual **No probado** |
 | CA-09 | Confirmación con los dos números y aviso de reemplazo; cancelar no cambia | Importar con actuales ≠ archivo; leer el mensaje; Cancelar | Manual | T08 | No probado |
 | CA-10 | No JSON o mal formado no daña | Auto: casos de T04. Manual: archivos M1 y M2 | Auto + Manual | T04, T08 | **Parcial**: Auto **Pasó**; Manual **No probado** |
 | CA-11 | Estructura u otra versión no daña | Auto: casos de T04. Manual: archivo M3 | Auto + Manual | T04, T08 | **Parcial**: Auto **Pasó**; Manual **No probado** |
 | CA-12 | Un movimiento malo rechaza todo | Auto: casos de T05. Manual: archivos M4 y M5 | Auto + Manual | T05, T08 | **Parcial**: Auto **Pasó**; Manual **No probado** |
-| CA-13 | Fallo a la mitad conserva lo anterior | Auto: forzar el fallo de la segunda escritura | Auto | T06 | No probado |
-| CA-14 | Ids conservados y sin choques al crear después | Auto: comparar ids y crear después de importar. Manual: crear uno tras importar y ver que no desaparece ninguno | Auto + Manual | T06, T08 | No probado |
+| CA-13 | Fallo a la mitad conserva lo anterior | Auto: forzar el fallo de la segunda escritura | Auto | T06 | **Pasó** (Auto; se comprobó que la prueba falla si se quita el `abort()`) |
+| CA-14 | Ids conservados y sin choques al crear después | Auto: comparar ids y crear después de importar. Manual: crear uno tras importar y ver que no desaparece ninguno | Auto + Manual | T06, T08 | **Parcial**: Auto **Pasó** (T06); Manual **No probado** |
 | CA-15 | Nota importada con HTML se ve como texto | Archivo M6: no aparece alerta, ni al editar | Manual | T08 | No probado |
 | CA-16 | Funciona en iPhone y computadora, publicado | Exportar e importar en ambos | Manual | T09 | No probado |
 | CA-17 | Cabeceras y CSP sin cambios ni errores nuevos | `git diff` de `netlify.toml` vacío; consola del sitio: solo los 2 errores conocidos de la insignia de Netlify | Manual | T09, T10 | No probado |

@@ -34,7 +34,7 @@ Reglas de trabajo:
 
 ## Bloque C — Datos
 
-- [ ] **T06. `reemplazarTodo`.**
+- [x] **T06. `reemplazarTodo`.**
   *Prueba (Vitest + `fake-indexeddb`):* reemplaza y conserva ids; una lista con un dato inválido no cambia nada; forzando el fallo de la segunda escritura quedan los datos anteriores; lista vacía deja la base vacía; crear después da un id mayor que los importados y que los anteriores; exportar → cambiar → importar deja lo mismo que al exportar. CA-08, CA-13, CA-14.
 
 ## Bloque D — Interfaz del respaldo
