@@ -5,7 +5,7 @@ Leyenda: ⬜ pendiente · 🟦 en curso · ✅ cerrado (con validación real)
 | Sprint | Tema | HU | Carpeta | Estado |
 |---|---|---|---|---|
 | 1 | Registrar movimientos | HU-01, HU-02 | Spec/Fichero/tarea_001 | ✅ |
-| 2a | Pestañas y respaldo | HU-05 | Spec/Fichero/tarea_002a | 🟦 |
+| 2a | Pestañas y respaldo | HU-05 | Spec/Fichero/tarea_002a | ✅ |
 | 2b | Categorías propias, cuentas y transferencias | HU-03, HU-04 (categorías) | Spec/Fichero/tarea_002b | ⬜ |
 | 2c | Resumen y filtros | HU-04 (resumen) | Spec/Fichero/tarea_002c | ⬜ |
 | 3 | App instalable en iPhone | HU-06, HU-07 | Spec/Fichero/tarea_003 | ⬜ |
@@ -26,6 +26,7 @@ Meta: tener una copia de los datos antes de cambiar la base.
 - Exportar/importar JSON (`respaldo-AAAA-MM-DD.json`) con confirmación antes de reemplazar y validación sin dañar datos existentes; pruebas con JSON malformado y datos inválidos.
 - Sin cambio de esquema: la base sigue en la versión 1.
 Riesgo: importación inválida.
+Cierre: 2026-12-17 (ver `Spec/Fichero/tarea_002a/validacion.md`). Deuda menor: en iPhone no se probaron los archivos de importación inválida (M1 a M6), Cancelar ni el aviso de archivo sin cifrar; pasaron en computador y por pruebas automáticas.
 
 ## Sprint 2b — Categorías propias, cuentas y transferencias
 Meta: saber cuánto hay en cada cuenta.

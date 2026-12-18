@@ -49,11 +49,11 @@ Reglas de trabajo:
 
 ## Bloque E — Publicación y cierre
 
-- [ ] **T09. Publicar y probar en el iPhone.**
+- [x] **T09. Publicar y probar en el iPhone.**
   Con tu orden, push a `main`. **Primero exportar y guardar una copia** de los datos reales del iPhone.
   *Prueba:* manual del usuario en Safari: exportar (queda en Archivos), importar ese mismo archivo, cancelar y aceptar; pestañas; sin zoom al tocar. En computadora, consola sin errores nuevos de CSP. CA-16, CA-17, CA-18.
 
-- [ ] **T10. Cierre.**
+- [x] **T10. Cierre.**
   1. `npm test`, `npm run build` y `npm audit`.
   2. Revisar que `netlify.toml` no haya cambiado y que no haya `innerHTML`, `eval` ni `toISOString` en `src/`.
   3. Completar `validacion.md` con resultados reales.
