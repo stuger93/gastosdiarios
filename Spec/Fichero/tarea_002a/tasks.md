@@ -43,7 +43,7 @@ Reglas de trabajo:
   Sección Respaldo al final de Movimientos, botón y aviso de archivo sin cifrar.
   *Prueba:* manual: descarga `respaldo-AAAA-MM-DD.json` con la fecha de hoy; al abrirlo se ven `version` y todos los movimientos, con tildes correctas; se ve el aviso. CA-05, CA-06, CA-07, CA-18.
 
-- [ ] **T08. Importar.**
+- [x] **T08. Importar.**
   Botón, selector de archivos, revisión, confirmación y resultado.
   *Prueba:* manual con los archivos de ejemplo de `validacion.md`: cada malo muestra su mensaje y no cambia la lista; con uno bueno, la confirmación muestra los dos números; Cancelar no cambia nada; Aceptar reemplaza; la nota con HTML se ve como texto; se puede elegir el mismo archivo dos veces. CA-09 a CA-12, CA-15.
 

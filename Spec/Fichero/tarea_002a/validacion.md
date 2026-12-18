@@ -16,14 +16,14 @@ Tipos: **Auto** = prueba de Vitest; **Manual** = pasos en navegador o iPhone.
 | CA-05 | Nombre `respaldo-AAAA-MM-DD.json` y excluido de git | Auto: `nombreRespaldo` a las 23:30 y 00:30. Manual: ver el archivo descargado. `git check-ignore -v` sobre ese nombre | Auto + Manual | T03, T07 | **Pasó en computador; falta iPhone** (Auto fecha local; archivo descargado y `git check-ignore` probados a mano 2026-12-15) |
 | CA-06 | Incluye `app`, `version`, `exportado` y todos los campos | Auto: `crearRespaldo`. Manual: abrir el archivo | Auto + Manual | T03, T07 | **Pasó en computador; falta iPhone** (Auto; archivo abierto a mano 2026-12-15) |
 | CA-07 | Aviso de archivo sin cifrar junto a Exportar | Verlo en computadora y en iPhone | Manual | T07 | **Pasó en computador; falta iPhone** (2026-12-15) |
-| CA-08 | Ida y vuelta deja lo mismo | Auto: exportar, cambiar, importar y comparar. Manual: exportar, borrar uno, importar | Auto + Manual | T06, T08 | **Parcial**: Auto **Pasó** (T06, `fake-indexeddb`); Manual **No probado** |
-| CA-09 | Confirmación con los dos números y aviso de reemplazo; cancelar no cambia | Importar con actuales ≠ archivo; leer el mensaje; Cancelar | Manual | T08 | No probado |
-| CA-10 | No JSON o mal formado no daña | Auto: casos de T04. Manual: archivos M1 y M2 | Auto + Manual | T04, T08 | **Parcial**: Auto **Pasó**; Manual **No probado** |
-| CA-11 | Estructura u otra versión no daña | Auto: casos de T04. Manual: archivo M3 | Auto + Manual | T04, T08 | **Parcial**: Auto **Pasó**; Manual **No probado** |
-| CA-12 | Un movimiento malo rechaza todo | Auto: casos de T05. Manual: archivos M4 y M5 | Auto + Manual | T05, T08 | **Parcial**: Auto **Pasó**; Manual **No probado** |
+| CA-08 | Ida y vuelta deja lo mismo | Auto: exportar, cambiar, importar y comparar. Manual: exportar, borrar uno, importar | Auto + Manual | T06, T08 | **Pasó en computador; falta iPhone** (Auto **Pasó**, T06 con `fake-indexeddb`; Manual: usuario, a mano, 2026-12-17) |
+| CA-09 | Confirmación con los dos números y aviso de reemplazo; cancelar no cambia | Importar con actuales ≠ archivo; leer el mensaje; Cancelar | Manual | T08 | **Pasó en computador; falta iPhone** (usuario, a mano, 2026-12-17) |
+| CA-10 | No JSON o mal formado no daña | Auto: casos de T04. Manual: archivos M1 y M2 | Auto + Manual | T04, T08 | **Pasó en computador; falta iPhone** (Auto **Pasó**; Manual: usuario, a mano, 2026-12-17) |
+| CA-11 | Estructura u otra versión no daña | Auto: casos de T04. Manual: archivo M3 | Auto + Manual | T04, T08 | **Pasó en computador; falta iPhone** (Auto **Pasó**; Manual: usuario, a mano, 2026-12-17) |
+| CA-12 | Un movimiento malo rechaza todo | Auto: casos de T05. Manual: archivos M4 y M5 | Auto + Manual | T05, T08 | **Pasó en computador; falta iPhone** (Auto **Pasó**; Manual: usuario, a mano, 2026-12-17) |
 | CA-13 | Fallo a la mitad conserva lo anterior | Auto: forzar el fallo de la segunda escritura | Auto | T06 | **Pasó** (Auto; se comprobó que la prueba falla si se quita el `abort()`) |
-| CA-14 | Ids conservados y sin choques al crear después | Auto: comparar ids y crear después de importar. Manual: crear uno tras importar y ver que no desaparece ninguno | Auto + Manual | T06, T08 | **Parcial**: Auto **Pasó** (T06); Manual **No probado** |
-| CA-15 | Nota importada con HTML se ve como texto | Archivo M6: no aparece alerta, ni al editar | Manual | T08 | No probado |
+| CA-14 | Ids conservados y sin choques al crear después | Auto: comparar ids y crear después de importar. Manual: crear uno tras importar y ver que no desaparece ninguno | Auto + Manual | T06, T08 | **Pasó en computador; falta iPhone** (Auto **Pasó**, T06; Manual: usuario, a mano, 2026-12-17) |
+| CA-15 | Nota importada con HTML se ve como texto | Archivo M6: no aparece alerta, ni al editar | Manual | T08 | **Pasó en computador; falta iPhone** (usuario, a mano, 2026-12-17) |
 | CA-16 | Funciona en iPhone y computadora, publicado | Exportar e importar en ambos | Manual | T09 | No probado |
 | CA-17 | Cabeceras y CSP sin cambios ni errores nuevos | `git diff` de `netlify.toml` vacío; consola del sitio: solo los 2 errores conocidos de la insignia de Netlify | Manual | T09, T10 | No probado |
 | CA-18 | Usable con el pulgar, campos de 16 px o más | Revisar `estilos.css` y probar en iPhone | Manual | T07, T09 | **Pasó en computador; falta iPhone** (2026-12-15) |
@@ -88,3 +88,4 @@ hola
 |---|---|---|---|
 | 2026-12-12 | No indicado (prueba a mano del usuario) | T01, T02 / CA-01 a CA-04 | El usuario confirmó que el bloque A funciona |
 | 2026-12-15 | Computador, `npm run dev` (prueba a mano del usuario) | T07 / CA-05 a CA-07, CA-18 | Exportar descarga `respaldo-AAAA-MM-DD.json` con `app`, `version` 1, `exportado` y los movimientos con tildes y ñ correctas; sin movimientos sale la lista vacía; la lista no cambia al exportar; `git check-ignore` confirma que el nombre está excluido. **Falta probar en iPhone.** |
+| 2026-12-17 | Computador, `npm run dev` (prueba a mano del usuario) | T08 / CA-08 a CA-12, CA-14, CA-15 | Ida y vuelta de exportar e importar; Cancelar no cambia nada; M1 a M5 muestran su mensaje y no cambian la lista; M6 muestra la confirmación correcta y la nota se ve como texto; la edición abierta se descarta al importar; crear después de importar no pierde fichas. **Falta probar en iPhone.** |
