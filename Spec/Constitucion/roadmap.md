@@ -26,7 +26,7 @@ Meta: tener una copia de los datos antes de cambiar la base.
 - Exportar/importar JSON (`respaldo-AAAA-MM-DD.json`) con confirmación antes de reemplazar y validación sin dañar datos existentes; pruebas con JSON malformado y datos inválidos.
 - Sin cambio de esquema: la base sigue en la versión 1.
 Riesgo: importación inválida.
-Cierre: 2026-12-17 (ver `Spec/Fichero/tarea_002a/validacion.md`). Deuda menor: en iPhone no se probaron los archivos de importación inválida (M1 a M6), Cancelar ni el aviso de archivo sin cifrar; pasaron en computador y por pruebas automáticas.
+Cierre: 2026-12-17 (ver `Spec/Fichero/tarea_002a/validacion.md`). Todo probado en computador y en iPhone, sin deuda pendiente.
 
 ## Sprint 2b — Categorías propias, cuentas y transferencias
 Meta: saber cuánto hay en cada cuenta.
